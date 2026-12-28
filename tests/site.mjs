@@ -32,6 +32,9 @@ try {
     assert.match(await page.locator("#experience").innerText(), /HanbiSoft.*06\.2023 — 11\.2023/);
     assert.equal(await page.locator('#contact a[href="tel:+84336089988"]').count(), 1);
     assert.equal(await page.locator('#contact a[href="mailto:quanghiep03198@gmail.com"]').count(), 1);
+    const github = page.locator("#contact").getByRole("link", { name: /GitHub/ });
+    assert.equal(await github.getAttribute("href"), "https://github.com/quanghiep03198");
+    assert.equal(await github.getAttribute("target"), "_blank");
     const href = await page.locator("a[download]").first().getAttribute("href");
     assert.deepEqual(
       await (await page.request.get(href)).body(),

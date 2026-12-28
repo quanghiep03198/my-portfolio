@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import {
   SiReact,
+  SiGithub,
   SiNodedotjs,
   SiPython,
   SiDocker,
@@ -192,6 +193,13 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </a>
           <a href="tel:+84336089988">
             <Phone size={18} /> 033 608 9988
+          </a>
+          <a
+            href="https://github.com/quanghiep03198"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SiGithub size={18} aria-hidden="true" /> GitHub · quanghiep03198
           </a>
         </div>
       </section>
