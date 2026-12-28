@@ -40,7 +40,7 @@ export default function Navigation({ lang }: { lang: Lang }) {
           ) : (
             <a
               key={l}
-              href={vi ? "/" : "/vi"}
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH}${vi ? "/" : "/vi/"}`}
               hrefLang={l}
               onClick={(e) => {
                 const y = window.scrollY + 120;

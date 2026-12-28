@@ -63,7 +63,10 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               : "I’ve built web applications since 2022. Today I connect RFID readers to warehouse and factory software so teams can track inventory and production in real time."}
           </p>
           <div className="actions">
-            <a download="Truong-Quang-Hiep-CV.pdf" href="/cv.pdf">
+            <a
+              download="Truong-Quang-Hiep-CV.pdf"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH}/cv.pdf`}
+            >
               <Download size={18} />
               {vi ? "Tải CV" : "Download CV"}
             </a>

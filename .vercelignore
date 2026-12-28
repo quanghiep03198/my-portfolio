@@ -1,4 +1,7 @@
 .npm-cache
+out
+github-pages.zip
+.tmp
 docs
 tests
 preview-*.png

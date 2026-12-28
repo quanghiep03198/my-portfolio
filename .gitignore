@@ -7,3 +7,6 @@ node_modules/
 next-env.d.ts
 *.log
 preview-*.png
+out/
+github-pages.zip
+.tmp/

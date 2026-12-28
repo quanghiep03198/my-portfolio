@@ -10,8 +10,17 @@ try {
     reducedMotion: "reduce",
   });
   page.setDefaultTimeout(4000);
+  const prefix = process.env.PAGES_BASE_PATH || "";
+  const home = prefix + "/";
+  const vietnamese = prefix + (prefix ? "/vi/" : "/vi");
+  const failures = [];
+  page.on("response", (r) => {
+    if (r.status() >= 400) failures.push(r.url());
+  });
   for (const lang of ["en", "vi"]) {
-    await page.goto(lang === "en" ? "/" : "/vi");
+    const current = lang === "en" ? home : vietnamese;
+    const other = lang === "en" ? vietnamese : home;
+    await page.goto(current);
     assert.equal(await page.locator("html").getAttribute("lang"), lang);
     assert.equal(await page.locator("details").count(), 5);
     const yanmar = page.locator("details").filter({ hasText: "Yanmar ERP" });
@@ -47,7 +56,7 @@ try {
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
     await page.locator('nav a[href="#work"]').click();
     await page.locator("header a[hreflang]").click();
-    await page.waitForURL(lang === "en" ? "/vi#work" : "/#work");
+    await page.waitForURL(other + "#work");
     await page.setViewportSize({ width: 375, height: 800 });
     const menu = page.getByRole("button", { name: "Menu" });
     await menu.click();
@@ -56,9 +65,10 @@ try {
     await page.keyboard.press("Escape");
     assert(await menu.evaluate((el) => el === document.activeElement));
     await page.setViewportSize({ width: 1440, height: 1200 });
-    await page.goto((lang === "en" ? "/" : "/vi") + "#education");
+    await page.goto(current + "#education");
     await page.locator("header a[hreflang]").click();
-    await page.waitForURL(lang === "en" ? "/vi#education" : "/#education");
+    await page.waitForURL(other + "#education");
+    assert.deepEqual(failures, []);
     console.log(lang, "passed");
   }
 } finally {

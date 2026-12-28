@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "export": "node scripts/export.mjs",
     "start": "next start",
     "lint": "eslint app",
     "test": "node tests/site.mjs"
