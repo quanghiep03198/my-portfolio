@@ -1,0 +1,6 @@
+.npm-cache
+docs
+tests
+preview-*.png
+.agents
+AGENTS.md
