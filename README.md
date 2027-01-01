@@ -1,4 +1,4 @@
-# Trương Quang Hiệp · Portfolio
+# My Portfolio
 
 Next.js App Router, TypeScript, Tailwind CSS, Motion. Trang tiếng Anh tại / và tiếng Việt tại /vi.
 
